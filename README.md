@@ -151,18 +151,17 @@ Generated Parquet files include:
 
 ```python
 {
-    "sent_id": str,              # Sentence ID
-    "text": str,                 # Full sentence text
-    "comments": [str],           # Metadata comments (ordered, with duplicates)
     "tokens": [str],             # Word forms (syntactic words only)
     "lemmas": [str],             # Lemmas
     "upos": [str],               # Universal POS tags
-    "xpos": [str],               # Language-specific POS
     "feats": [str],              # Morphological features
+    "text": str,                 # Full sentence text
+    "xpos": [str],               # Language-specific POS
     "head": [int],               # Dependency heads for regular tokens
     "deprel": [str],             # Dependency relations
     "deps": [str],               # Enhanced dependencies
     "misc": [str],               # Miscellaneous annotations
+    "comments": [str],           # Metadata comments (ordered, with duplicates)
     "mwt": [{                    # Multi-word tokens
         "id": str,                 # e.g., "1-2"
         "form": str,
@@ -173,7 +172,8 @@ Generated Parquet files include:
         "id": str,                 # e.g., "22.1"
         "form": str,
         # ... all 10 CoNLL-U fields
-    }]
+    }],
+    "sent_id": str               # Sentence ID
 }
 ```
 

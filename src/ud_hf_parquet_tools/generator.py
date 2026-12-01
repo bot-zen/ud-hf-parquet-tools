@@ -205,20 +205,20 @@ def extract_examples_from_conllu(filepath: str) -> List[Dict[str, Any]]:
             # - Required text fields (FORM, LEMMA, UPOS, DEPREL): always string.
             # - Optional fields (XPOS, FEATS, DEPS, MISC): None when unspecified.
             example = {
-                "sent_id": sent_id,
-                "text": text,
-                "comments": comments,
                 "tokens": tokens,
                 "lemmas": [token["lemma"] for token in sent_filtered],
                 "upos": [token["upos"] for token in sent_filtered],
-                "xpos": xpos_list,
                 "feats": feats_list,
+                "text": text,
+                "xpos": xpos_list,
                 "head": [_regular_head_to_int(token["head"], sent_id, str(token["id"])) for token in sent_filtered],
                 "deprel": [str(token["deprel"]) if token["deprel"] else "_" for token in sent_filtered],
                 "deps": deps_list,
                 "misc": misc_list,
+                "comments": comments,
                 "mwt": mwts,
                 "empty_nodes": empty_nodes,
+                "sent_id": sent_id,
             }
 
             examples.append(example)
@@ -317,18 +317,17 @@ def generate_parquet_for_treebank(
         # Define features
         features = datasets.Features(
             {
-                "sent_id": datasets.Value("string"),
-                "text": datasets.Value("string"),
-                "comments": datasets.Sequence(datasets.Value("string")),
                 "tokens": datasets.Sequence(datasets.Value("string")),
                 "lemmas": datasets.Sequence(datasets.Value("string")),
                 "upos": datasets.Sequence(datasets.Value("string")),
-                "xpos": datasets.Sequence(datasets.Value("string")),
                 "feats": datasets.Sequence(datasets.Value("string")),
+                "text": datasets.Value("string"),
+                "xpos": datasets.Sequence(datasets.Value("string")),
                 "head": datasets.Sequence(datasets.Value("int16")),
                 "deprel": datasets.Sequence(datasets.Value("string")),
                 "deps": datasets.Sequence(datasets.Value("string")),
                 "misc": datasets.Sequence(datasets.Value("string")),
+                "comments": datasets.Sequence(datasets.Value("string")),
                 "mwt": [
                     {
                         "id": datasets.Value("string"),
@@ -351,6 +350,7 @@ def generate_parquet_for_treebank(
                         "misc": datasets.Value("string"),
                     }
                 ],
+                "sent_id": datasets.Value("string"),
             }
         )
 
